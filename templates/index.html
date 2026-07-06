@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>English → Kannada Translator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        h2 {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>English → Kannada Transliterator</h1>
+
+    <input type="text" id="textInput" placeholder="Enter text like namaskara">
+    <button onclick="translateText()">Translate</button>
+
+    <h2 id="output"></h2>
+
+    <script>
+        async function translateText() {
+            let text = document.getElementById("textInput").value;
+
+            let response = await fetch("/translate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ text: text })
+            });
+
+            let data = await response.json();
+            document.getElementById("output").innerText = data.output;
+        }
+    </script>
+
+</body>
+</html>
